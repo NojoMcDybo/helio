@@ -13,6 +13,7 @@ mod signal;
 mod stats;
 mod store;
 mod update;
+mod week;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -107,6 +108,7 @@ pub fn run() {
             daily::daily_day,
             daily::daily_range,
             normal::today_view,
+            week::week_view,
             load::load_view,
             rhythm::rhythm_view,
             longterm::longterm_view,

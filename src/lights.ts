@@ -23,7 +23,7 @@ export function startLights(field: HTMLElement, stage: HTMLElement, scroller: HT
 
   const rebuild = () => {
     const picked = pick(), sig = picked.map((p) => p.el.id + p.k + p.c).join("|") + (activePage()?.id ?? "");
-    if (sig === key && lights.length) return;
+    if (sig === key && lights.length && lights.every((l) => l.el.isConnected)) return;
     key = sig;
     field.replaceChildren();
     lights = picked.map((p, rank) => {

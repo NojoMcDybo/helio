@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { METRIC, clock, dur, fmt } from "./metrics";
+import { METRIC, clock, delta, dur, fmt } from "./metrics";
 import { localDay, short, useWidth } from "./chart";
 import { ForecastCard } from "./Forecast";
 import { DivBar, HeatStrip, StatusDots } from "./viz";
@@ -18,12 +18,6 @@ type Link = {
 type LongtermView = { to: string; first: string; week_starts: string[]; metrics: Metric[]; links: Link[] };
 
 const show = (key: string, v: number) => METRIC.get(key)?.show(v) ?? fmt(v, 1);
-/// Unterschied in der Einheit der Kennzahl (Uhrzeiten und Dauern in Minuten)
-const delta = (key: string, v: number) => {
-  const kind = METRIC.get(key)?.kind;
-  const s = v > 0 ? "+" : v < 0 ? "−" : "±";
-  return kind === "clock" || kind === "dur" ? `${s}${dur(Math.abs(v))}` : `${s}${show(key, Math.abs(v)).replace(/^-/, "")}`;
-};
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const monthLabel = (m: string) => `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
 

@@ -91,7 +91,7 @@ function App() {
     <PageHead title="Schlaf" sub={sleepSub(view)} />,
     <PageHead title="Körper" sub={bodySub(view?.items)} />,
     <PageHead title="Training" sub="Belastung, Form und Erholung nach dem Training" />,
-    <PageHead title="Verlauf" sub="Trends über Monate und einzelne Tage" />,
+    <PageHead title="Verlauf" sub="Wochenrückblick, Trends über Monate und einzelne Tage" />,
     null,
     null,
     <PageHead title="Quellen" sub="Woher die Werte kommen" />,

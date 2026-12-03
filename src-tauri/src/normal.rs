@@ -78,6 +78,14 @@ pub fn usual(vals: &[f64]) -> Option<Usual> {
     Some(Usual { median: m, lo: quantile(&v, 0.1), hi: quantile(&v, 0.9), n: v.len() })
 }
 
+/// "höher" | "niedriger" | "üblich" gegen den Bereich (auch week.rs)
+pub fn status(v: f64, u: &Usual) -> &'static str {
+    // knapp außerhalb (Rundung, z. B. SpO2 in ganzen Prozent) zählt nicht
+    // knapp = höchstens 5 % der Bereichsbreite und höchstens 1 % des Medians (sonst verschluckt ein breiter Bereich klare Fälle)
+    let m = (0.05 * (u.hi - u.lo)).min(0.01 * u.median.abs());
+    if v > u.hi + m { "höher" } else if v < u.lo - m { "niedriger" } else { "üblich" }
+}
+
 /// Tageswerte einer Kennzahl (Qualität ≥ 1) im Bereich [from, to].
 fn values(c: &Connection, key: &str, from: &str, to: &str) -> rusqlite::Result<HashMap<String, f64>> {
     let mut st = c.prepare_cached("SELECT day, value FROM daily WHERE key = ?1 AND day >= ?2 AND day <= ?3 AND quality >= 1")?;
@@ -95,12 +103,7 @@ fn item(c: &Connection, key: &str, day: &str) -> rusqlite::Result<Item> {
         .optional()?;
     let (value, src, quality) = row.map_or((None, None, 0), |(v, s, q)| (Some(v), s, q));
     let status = match (value, &u) {
-        (Some(v), Some(u)) if quality >= 1 => {
-            // knapp außerhalb (Rundung, z. B. SpO2 in ganzen Prozent) zählt nicht
-            // knapp = höchstens 5 % der Bereichsbreite und höchstens 1 % des Medians (sonst verschluckt ein breiter Bereich klare Fälle)
-            let m = (0.05 * (u.hi - u.lo)).min(0.01 * u.median.abs());
-            Some(if v > u.hi + m { "höher" } else if v < u.lo - m { "niedriger" } else { "üblich" })
-        }
+        (Some(v), Some(u)) if quality >= 1 => Some(status(v, u)),
         _ => None,
     };
     let spark = values(c, key, &day_str(dn - SPARK + 1), day)?;

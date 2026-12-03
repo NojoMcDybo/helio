@@ -105,6 +105,11 @@ Mann-Kendall, FDR über alle Kennzahlen, nur spürbar große Änderungen), Wende
 Zusammenhängen (Spearman mit Permutationstest, Bootstrap-Intervall, FDR, Bestätigung im neuesten Drittel). Statistik in
 `src-tauri/src/stats.rs`, übertragen aus Haze `shared/analysis/stats.mjs`.
 
+Wochenrückblick (`src-tauri/src/week.rs`, Verlauf › Woche): eine Woche Montag bis Sonntag, je Kennzahl der Schnitt der
+erfassten Tage, bei Trainings die Summe. „Üblich“ ist der Bereich, in dem 8 von 10 Wochen des halben Jahres davor lagen
+(ab 8 Wochen). Verglichen wird ab 4 erfassten Tagen (Gewicht ab einer Wägung), Summen erst nach Wochenende und ab 6 Tagen.
+Ohne Auswahl erscheint die letzte abgeschlossene Woche mit mindestens 4 Tagen. Command `week_view` (`today`, `monday`).
+
 Frühzeichen (`src-tauri/src/signal.rs`, Seite Heute und Notch): Puls im Schlaf, Ruhepuls, Atemfrequenz und HRV je Nacht
 gegen dein Übliches (Median der Tage 8–60 davor, robuste Streuung). Auffällig ist eine Nacht, wenn der Mittelwert der Abstände
 (je Wert bei 4 gedeckelt) ≥ 1,2 ist und mindestens zwei Werte, darunter ein Puls, je ≥ 1 abweichen; Hinweis nach zwei
@@ -162,6 +167,7 @@ Ist die Anmeldung abgelaufen, in einem Terminal `claude` starten und `/login` ei
 - `src-tauri/src/health.rs` — Apple-Health-Import aus den Dateien der Notch
 - `src-tauri/src/daily.rs` — Tagesmatrix: Kennzahlen je Tag, Quellenvorrang, Datenqualität
 - `src-tauri/src/normal.rs` — persönliche Normalbereiche, Schlafschuld
+- `src-tauri/src/week.rs` + `src/Week.tsx` — Wochenrückblick
 - `src-tauri/src/load.rs` — Fitness/Ermüdung, Pulserholung, Erholung nach harten Tagen
 - `src-tauri/src/longterm.rs` — Trends, Wendepunkte, Zusammenhänge; `src-tauri/src/stats.rs` Statistik (aus Haze)
 - `src-tauri/src/rhythm.rs` — Tagesrhythmus (Kosinor, IS/IV), Schlafregelmäßigkeit, sozialer Jetlag

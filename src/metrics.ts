@@ -46,6 +46,13 @@ export const GROUPS: { title: string; g: string; items: [string, string, (v: num
 ];
 export const QUALITY = ["zu wenig Daten", "wenige Daten", "genug Daten"];
 
+/// Unterschied in der Einheit der Kennzahl mit Vorzeichen (Uhrzeiten und Dauern in Minuten)
+export const delta = (key: string, v: number) => {
+  const kind = METRIC.get(key)?.kind;
+  const s = v > 0 ? "+" : v < 0 ? "−" : "±";
+  return kind === "clock" || kind === "dur" ? `${s}${dur(Math.abs(v))}` : `${s}${(METRIC.get(key)?.show(Math.abs(v)) ?? fmt(Math.abs(v), 1)).replace(/^-/, "")}`;
+};
+
 type Show = (v: number) => string;
 /// Name und Darstellung je Schlüssel; `kind` sagt, wie ein Abstand zu lesen ist (Uhrzeit: früher/später).
 export const METRIC = new Map<string, { label: string; show: Show; kind: "clock" | "dur" | "value"; g: string }>(
